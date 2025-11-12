@@ -1,0 +1,28 @@
+# Enable rewrite engine
+RewriteEngine On
+RewriteBase /SistemaCitas/
+
+# Protect config files
+<FilesMatch "^(database|session)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect database folder
+<IfModule mod_rewrite.c>
+    RewriteRule ^database/ - [F,L]
+</IfModule>
+
+# Redirect www to non-www
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Enable error reporting (disable in production)
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# Set timezone
+php_value date.timezone "America/Mexico_City"
